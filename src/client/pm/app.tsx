@@ -99,7 +99,21 @@ function Shell() {
   const [bellOpen, setBellOpen] = useState(false);
   const [userOpen, setUserOpen] = useState(false);
   const userRef = useRef<HTMLDivElement>(null);
+  const bellRef = useRef<HTMLDivElement>(null);
   useEffect(() => { setMenuOpen(false); setUserOpen(false); setBellOpen(false); }, [path]);
+  // Close the notifications and user menus on a click outside them, or on Escape.
+  useEffect(() => {
+    if (!bellOpen && !userOpen) return;
+    const onDown = (e: PointerEvent) => {
+      const t = e.target as Node;
+      if (bellOpen && !bellRef.current?.contains(t)) setBellOpen(false);
+      if (userOpen && !userRef.current?.contains(t)) setUserOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setBellOpen(false); setUserOpen(false); } };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("pointerdown", onDown); document.removeEventListener("keydown", onKey); };
+  }, [bellOpen, userOpen]);
 
 
   const role = s.me.role;
@@ -160,7 +174,7 @@ function Shell() {
             <button onClick={() => setDark(true)} aria-label="Dark theme" className={cn("flex h-10 w-10 items-center justify-center rounded-full transition", dark ? "bg-primary text-primary-foreground" : "bg-[#0c1d37] text-[#f9f5f2]")}><Moon className="h-[18px] w-[18px]" /></button>
           </div>
           <div className="flex flex-1 justify-center"><Logo /></div>
-          <div className="relative">
+          <div className="relative" ref={bellRef}>
             <button className="relative rounded-full p-2 hover:bg-muted" onClick={() => setBellOpen((o) => !o)} aria-label="Notifications">
               <Bell className="h-5 w-5" />{unread > 0 && <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#b4532f] px-1 text-[10px] text-white">{unread}</span>}
             </button>
