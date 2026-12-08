@@ -13,7 +13,7 @@ import { PaymentsPage, UtilitiesPage } from "./pages/finance";
 import { CommunicationsPage, DocumentsPage, SettingsPage, UsersPage } from "./pages/admin";
 import { EjariDewaPage } from "./pages/tracking";
 import { TeamPage } from "./pages/team";
-import { SignInPage, SIGNIN_ROLES } from "./pages/signin";
+import { SignInPage } from "./pages/signin";
 import { CredentialsPage } from "./pages/credentials";
 import { LandlordContracts, LandlordDocuments, LandlordProperties, LandlordPayments, TenantHome } from "./pages/portals";
 
@@ -186,7 +186,7 @@ function Shell() {
                   <div className="text-sm font-medium">{s.me.name}</div>
                   <div className="text-xs text-muted-foreground">{s.me.email} · {ROLE_LABEL[role]}</div>
                 </div>
-                <button onClick={() => { const slug = SIGNIN_ROLES.find((r) => r.role === role)?.slug ?? "admin"; history.replaceState(null, "", `/signin/${slug}`); s.signOut(); }}
+                <button onClick={() => { history.replaceState(null, "", "/signin"); s.signOut(); }}
                   className="flex w-full items-center gap-2 rounded-full px-3 py-2 text-left text-sm hover:bg-muted"><LogOut className="h-4 w-4" />Sign out</button>
                 <div className="mt-1 flex gap-1 border-t border-border/70 px-1 pt-2 lg:hidden">
                   <button onClick={() => setDark(false)} className="flex-1 rounded-full py-2 text-sm hover:bg-muted">Light</button>

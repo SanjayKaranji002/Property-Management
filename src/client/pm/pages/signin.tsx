@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type ComponentType, type FormEvent } from "react";
 import { Building2, Eye, EyeOff, Handshake, KeyRound, Landmark, LogIn, RefreshCw, ShieldCheck, User as UserIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { ROLE_LABEL, type Role } from "../data";
+import { type Role } from "../data";
 import { useStore } from "../store";
 
-/** Sign-in role choices; each has its own address, e.g. /signin/landlord. */
+/** The roles, with icon and description (used by Credentials → Add new user). */
 export const SIGNIN_ROLES: { role: Role; slug: string; icon: ComponentType<{ className?: string }>; blurb: string }[] = [
   { role: "admin", slug: "admin", icon: ShieldCheck, blurb: "Full control of the platform" },
   { role: "manager", slug: "manager", icon: Building2, blurb: "Day-to-day property operations" },
@@ -69,8 +69,6 @@ function Logo({ big }: { big?: boolean }) {
 
 export function SignInPage() {
   const s = useStore();
-  const fromPath = () => SIGNIN_ROLES.find((r) => window.location.pathname === `/signin/${r.slug}`)?.role ?? "admin";
-  const [role, setRole] = useState<Role>(fromPath);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
@@ -78,23 +76,18 @@ export function SignInPage() {
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState<string | null>(null);
 
-  const pick = (r: Role) => {
-    setRole(r); setError(null);
-    history.replaceState(null, "", `/signin/${SIGNIN_ROLES.find((x) => x.role === r)!.slug}`);
-  };
-  useEffect(() => { if (!window.location.pathname.startsWith("/signin/")) pick(role); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (window.location.pathname !== "/signin") history.replaceState(null, "", "/signin"); }, []);
 
   const refresh = () => { setCode(newCode()); setAnswer(""); };
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!email.trim() || !password) return setError("Enter your email and password.");
     if (answer.trim().toLowerCase() !== code.toLowerCase()) { refresh(); return setError("The captcha did not match. Try the new one."); }
-    const err = s.signIn(email, password, role);
+    const err = s.signIn(email, password);
     if (err) { refresh(); setError(err); return; }
     history.replaceState(null, "", "/");
   };
 
-  const current = SIGNIN_ROLES.find((r) => r.role === role)!;
   return (
     <div className="flex min-h-screen bg-background text-foreground">
       {/* Brand panel */}
@@ -104,7 +97,7 @@ export function SignInPage() {
         <div>
           <div className="mb-6 h-[2px] w-16 bg-[#c8a24e]" />
           <h1 className="font-display text-[2.6rem] leading-tight text-white">Property Management Platform</h1>
-          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#d9d2c7]">Properties, tenants, agreements, Ejari &amp; DEWA, collections and reminders in one place, with a dedicated view for every role.</p>
+          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#d9d2c7]">Properties, tenants, agreements, Ejari &amp; DEWA, collections and reminders in one place, with a dedicated view for everyone involved.</p>
         </div>
         <p className="font-display text-2xl italic text-[#c8a24e]">Your Property. Our Priority.</p>
       </aside>
@@ -114,22 +107,10 @@ export function SignInPage() {
         <div className="w-full max-w-[520px]">
           <div className="mb-8 lg:hidden"><Logo /></div>
           <h2 className="text-[1.9rem] font-semibold tracking-tight">Sign in</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Choose how you are signing in, then enter your login details.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Enter your login details to continue.</p>
 
-          <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3" role="tablist" aria-label="Sign in as">
-            {SIGNIN_ROLES.map(({ role: r, icon: Icon }) => (
-              <button key={r} type="button" role="tab" aria-selected={role === r} onClick={() => pick(r)}
-                className={cn("flex items-center gap-2 rounded-2xl border px-3 py-2.5 text-left text-sm transition-colors",
-                  role === r ? "border-[#0c1d37] bg-[#0c1d37] text-[#f9f5f2] dark:border-[#c8a24e] dark:bg-[#c8a24e] dark:text-[#0c1d37]" : "border-border bg-card hover:bg-muted")}>
-                <Icon className="h-4 w-4 shrink-0" />{ROLE_LABEL[r]}
-              </button>))}
-          </div>
 
-          <form onSubmit={submit} className="pm-card mt-5 space-y-4 rounded-[1.5rem] border border-border/70 bg-card p-6" noValidate>
-            <div>
-              <div className="text-base font-semibold">{ROLE_LABEL[role]} sign in</div>
-              <div className="text-xs text-muted-foreground">{current.blurb}</div>
-            </div>
+          <form onSubmit={submit} className="pm-card mt-6 space-y-4 rounded-[1.5rem] border border-border/70 bg-card p-6" noValidate>
             <label className="block space-y-1.5">
               <span className="text-xs font-medium">Email</span>
               <input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@company.ae"
@@ -155,7 +136,7 @@ export function SignInPage() {
             </div>
             {error && <p role="alert" className="rounded-xl bg-[#f6e1d8] px-3.5 py-2.5 text-sm text-[#9a3f22]">{error}</p>}
             <button type="submit" className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0c1d37] text-sm font-medium text-[#f9f5f2] hover:brightness-110 dark:bg-[#c8a24e] dark:text-[#0c1d37]">
-              <LogIn className="h-4 w-4" />Sign in as {ROLE_LABEL[role]}
+              <LogIn className="h-4 w-4" />Sign in
             </button>
             <p className="text-center text-xs text-muted-foreground">Forgot your password? Ask your administrator to reset it.</p>
           </form>

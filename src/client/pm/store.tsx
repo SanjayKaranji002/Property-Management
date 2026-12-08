@@ -41,10 +41,9 @@ function useStoreValue() {
   const [currentUserId, setCurrentUserId] = useState<number>(() => Number(sessionStorage.getItem(SESSION_KEY) ?? 0) || 0);
   const signedIn = users.some((u) => u.id === currentUserId && u.active);
   /** Checks email + password for the chosen role. Returns an error message, or null when signed in. */
-  const signIn = (email: string, password: string, role: Role): string | null => {
+  const signIn = (email: string, password: string): string | null => {
     const u = users.find((x) => x.email.trim().toLowerCase() === email.trim().toLowerCase());
     if (!u || !u.password || u.password !== password) return "Incorrect email or password.";
-    if (u.role !== role) return `This is not ${role === "admin" ? "an" : "a"} ${ROLE_LABEL[role]} account. Choose “${ROLE_LABEL[u.role]}” above.`;
     if (!u.active) return "This account is disabled. Contact your administrator.";
     sessionStorage.setItem(SESSION_KEY, String(u.id));
     setCurrentUserId(u.id);

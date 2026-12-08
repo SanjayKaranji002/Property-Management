@@ -15,7 +15,7 @@ export const genPassword = () => {
   return pick(letters).toUpperCase() + rest + pick(digits);
 };
 export const validEmail = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
-const signinUrl = (r: Role) => `${window.location.origin}/signin/${SIGNIN_ROLES.find((x) => x.role === r)!.slug}`;
+const signinUrl = (_r: Role) => `${window.location.origin}/signin`;
 
 /** Admin-only list of every sign-in account, with add, reset password and enable / disable. */
 export function CredentialsPage() {

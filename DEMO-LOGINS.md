@@ -1,9 +1,6 @@
 # Demo sign-in accounts (prototype)
 
-Each person has their own login. Open the sign-in page for the role, enter the email and password, and type the captcha.
-
-Sign-in pages: `/signin/admin`, `/signin/manager`, `/signin/broker`, `/signin/finance`, `/signin/landlord`, `/signin/tenant`
-(for example https://property-management-cwg9.vercel.app/signin/landlord). Opening `/` while signed out shows the Administrator page; the role buttons switch between them.
+Each person has their own login. Go to https://property-management-cwg9.vercel.app, enter the email and password, and type the captcha. There is one sign-in page for everyone; the account's role decides which view opens.
 
 | Role | Name | Email | Password |
 |---|---|---|---|
