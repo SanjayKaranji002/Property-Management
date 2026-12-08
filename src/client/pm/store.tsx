@@ -4,7 +4,10 @@ import {
   buildInstallments, buildReceipts, calcInstallments, daysUntil, defaultSettings, today,
   seedContracts, seedDocs, seedLandlords, seedMessages, seedProperties, seedTenants, seedUsers, seedUtilities,
   type Channel, type Contract, type Recipient, type RecipientType, type ReminderType, type SendVia, type Doc, type Installment, type Landlord, type Message, type Module,
-  type Property, type Role, type Receipt, type ReceiptStatus, type Closure, type Settings, type Tenant, type User, type UtilityBill, agreementRef, canSeeProperty, isRestricted } from "./data";
+  type Property, type Role, type Receipt, type ReceiptStatus, type Closure, type Settings, type Tenant, type User, type UtilityBill, agreementRef, canSeeProperty, isRestricted, ROLE_LABEL } from "./data";
+
+const USERS_KEY = "pm-users-v1";
+const SESSION_KEY = "pm-session";
 
 export interface Toast { id: number; title: string; body: string }
 
@@ -28,9 +31,26 @@ function useStoreValue() {
   const [utilities, setUtilities] = useState<UtilityBill[]>(seedUtilities);
   const [docs, setDocs] = useState<Doc[]>(seedDocs);
   const [messages, setMessages] = useState<Message[]>(seedMessages);
-  const [users, setUsers] = useState<User[]>(seedUsers);
+  // Logins are kept in this browser so new credentials survive a refresh (prototype; the backend replaces this).
+  const [users, setUsers] = useState<User[]>(() => {
+    try { const saved = JSON.parse(localStorage.getItem(USERS_KEY) ?? "null"); if (Array.isArray(saved) && saved.length) return saved; } catch { /* ignore */ }
+    return seedUsers;
+  });
+  useEffect(() => { try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch { /* private mode */ } }, [users]);
   const [settings, setSettings] = useState<Settings>(defaultSettings);
-  const [currentUserId, setCurrentUserId] = useState(1);
+  const [currentUserId, setCurrentUserId] = useState<number>(() => Number(sessionStorage.getItem(SESSION_KEY) ?? 0) || 0);
+  const signedIn = users.some((u) => u.id === currentUserId && u.active);
+  /** Checks email + password for the chosen role. Returns an error message, or null when signed in. */
+  const signIn = (email: string, password: string, role: Role): string | null => {
+    const u = users.find((x) => x.email.trim().toLowerCase() === email.trim().toLowerCase());
+    if (!u || !u.password || u.password !== password) return "Incorrect email or password.";
+    if (u.role !== role) return `This is not ${role === "admin" ? "an" : "a"} ${ROLE_LABEL[role]} account. Choose “${ROLE_LABEL[u.role]}” above.`;
+    if (!u.active) return "This account is disabled. Contact your administrator.";
+    sessionStorage.setItem(SESSION_KEY, String(u.id));
+    setCurrentUserId(u.id);
+    return null;
+  };
+  const signOut = () => { sessionStorage.removeItem(SESSION_KEY); setCurrentUserId(0); };
   const [toasts, setToasts] = useState<Toast[]>([]);
   // Every notification says who it is for; the bell only shows the signed-in person's own.
   const [inbox, setInbox] = useState<InboxItem[]>([
@@ -284,7 +304,7 @@ function useStoreValue() {
   return {
     landlords, properties, tenants, contracts, installments, receipts, utilities, visibleProperties, restricted, seesContract, seesTenant, seesLandlord, managersOf, assignManager, brokersOf, setManagerProperties, setBrokersForProperty, canApprove, overlapFor,
     addReceipt, setReceiptStatus, closeContract, patchContract, docs, messages, users, settings,
-    me, setCurrentUserId, toasts, notify, alert, can,
+    me, signedIn, signIn, signOut, toasts, notify, alert, can,
     /** The signed-in person's notifications only. */
     inbox: inbox.filter((i) => isFor(i.to, me)).map((i) => ({ ...i, read: i.readBy.includes(me.id) })),
     markAllRead: () => setInbox((all) => all.map((i) => (isFor(i.to, me) && !i.readBy.includes(me.id) ? { ...i, readBy: [...i.readBy, me.id] } : i))),

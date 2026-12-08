@@ -19,11 +19,24 @@ export function LandlordsPage({ go }: { go: (to: string) => void }) {
   return (
     <Page title="Landlords" meta={`${s.landlords.length} landlords`} actions={s.can("landlords", "edit") && <Button onClick={() => setEditing({})}><Plus className="h-4 w-4" />Add landlord</Button>}>
       <SearchBox value={q} onChange={setQ} />
-      <Table head={["Landlord", "Contact", "Nationality", "Properties", "Portal login"]} empty={!rows.length}>
-        {rows.map((l) => { const n = s.properties.filter((p) => p.landlord_id === l.id).length; const login = s.users.find((u) => u.landlord_id === l.id); return (
-          <tr key={l.id} className="cursor-pointer hover:bg-muted/40" onClick={() => go(`/landlords/${l.id}`)}>
+      <Table head={["Landlord", "Contact", "Nationality", "Properties owned", "Portal login"]} empty={!rows.length}>
+        {rows.map((l) => { const owned = s.properties.filter((p) => p.landlord_id === l.id); const login = s.users.find((u) => u.landlord_id === l.id); return (
+          <tr key={l.id} className="cursor-pointer align-top hover:bg-muted/40" onClick={() => go(`/landlords/${l.id}`)}>
             <Td className="font-medium">{l.name} {l.own_portfolio && <Pill tone="blue">Own portfolio</Pill>}</Td>
-            <Td>{l.email}<div className="text-xs text-muted-foreground">{l.phone}</div></Td><Td>{l.nationality}</Td><Td>{n}</Td>
+            <Td>{l.email}<div className="text-xs text-muted-foreground">{l.phone}</div></Td><Td>{l.nationality}</Td>
+            <Td>
+              <div className="mb-1 text-xs text-muted-foreground">{owned.length} {owned.length === 1 ? "property" : "properties"}</div>
+              {owned.length > 0 && (
+                <ul className="flex max-w-md flex-wrap gap-1.5">
+                  {owned.map((p) => { const href = h.property(p.id); return (
+                    <li key={p.id}>
+                      <button type="button" disabled={!href} onClick={(e) => { e.stopPropagation(); if (href) go(href); }}
+                        className="rounded-full border border-border bg-card px-2.5 py-0.5 text-xs hover:border-[#0c1d37] disabled:cursor-default dark:hover:border-[#c8a24e]">
+                        {s.propLabel(p.id)}
+                      </button>
+                    </li>); })}
+                </ul>)}
+            </Td>
             <Td>{login ? <Pill tone="green">{login.email}</Pill> : <Pill>None</Pill>}</Td>
           </tr>); })}
       </Table>

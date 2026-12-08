@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ComponentType, type ReactElement } from "react";
 import {  Bell, Building2, ChevronDown, ContactRound, FileText, FolderOpen, Headphones, Home, Landmark, LayoutDashboard,
-  Menu, MessageCircle, Moon, Settings as SettingsIcon, ShieldCheck, Sun, Users, Wallet, X, Zap, Handshake, UserCog } from "lucide-react";
+  Menu, MessageCircle, Moon, Settings as SettingsIcon, ShieldCheck, Sun, Users, Wallet, X, Zap, Handshake, UserCog, KeyRound, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { StoreProvider, useStore } from "./store";
 import { NavContext } from "./nav";
@@ -13,6 +13,8 @@ import { PaymentsPage, UtilitiesPage } from "./pages/finance";
 import { CommunicationsPage, DocumentsPage, SettingsPage, UsersPage } from "./pages/admin";
 import { EjariDewaPage } from "./pages/tracking";
 import { TeamPage } from "./pages/team";
+import { SignInPage, SIGNIN_ROLES } from "./pages/signin";
+import { CredentialsPage } from "./pages/credentials";
 import { LandlordContracts, LandlordDocuments, LandlordPayments, TenantHome } from "./pages/portals";
 
 type NavItem = { href: string; label: string; icon: ComponentType<{ className?: string }>; module?: Module; adminOnly?: boolean };
@@ -29,6 +31,7 @@ const STAFF_NAV: NavItem[] = [
   { href: "/documents", label: "Documents", icon: FolderOpen, module: "documents" },
   { href: "/communications", label: "WhatsApp", icon: MessageCircle, module: "communications" },
   { href: "/users", label: "Users & access", icon: ShieldCheck, module: "users" },
+  { href: "/credentials", label: "Credentials", icon: KeyRound, adminOnly: true },
   { href: "/managers", label: "Property Managers", icon: UserCog, adminOnly: true },
   { href: "/brokers", label: "Brokers", icon: Handshake, adminOnly: true },
   { href: "/settings", label: "Settings", icon: SettingsIcon, adminOnly: true },
@@ -58,7 +61,14 @@ function useTheme() {
 }
 
 export function PmApp() {
-  return <StoreProvider><Shell /></StoreProvider>;
+  return <StoreProvider><Gate /></StoreProvider>;
+}
+
+/** Signed-out visitors see the sign-in page; everyone else the app. */
+function Gate() {
+  const s = useStore();
+  useTheme();
+  return s.signedIn ? <Shell /> : <SignInPage />;
 }
 
 function Logo() {
@@ -127,6 +137,7 @@ function Shell() {
       case "/documents": return guard("documents", <DocumentsPage go={go} />);
       case "/communications": return guard("communications", <CommunicationsPage />);
       case "/users": return guard("users", <UsersPage />);
+      case "/credentials": return role === "admin" ? <CredentialsPage /> : <NoAccess />;
       case "/settings": return role === "admin" ? <SettingsPage /> : <NoAccess />;
       case "/managers": return role === "admin" ? <TeamPage role="manager" /> : <NoAccess />;
       case "/brokers": return role === "admin" ? <TeamPage role="broker" /> : <NoAccess />;
@@ -169,11 +180,12 @@ function Shell() {
             </button>
             {userOpen && (
               <div className="pm-card absolute right-0 z-50 mt-2 w-72 rounded-[1.5rem] border border-border/70 bg-card p-2">
-                <div className="px-3 py-2 text-xs text-muted-foreground">Signed in as {ROLE_LABEL[role]}. Preview another login:</div>
-                <ul className="max-h-80 overflow-auto">{s.users.filter((u) => u.active).map((u) => (
-                  <li key={u.id}><button onClick={() => { s.setCurrentUserId(u.id); go("/"); setUserOpen(false); }} className={cn("flex w-full items-center justify-between rounded-full px-3 py-2 text-left text-sm hover:bg-muted", u.id === s.me.id && "bg-muted")}>
-                    <span>{u.name}</span><span className="text-xs text-muted-foreground">{ROLE_LABEL[u.role]}</span></button></li>))}
-                </ul>
+                <div className="px-3 py-2">
+                  <div className="text-sm font-medium">{s.me.name}</div>
+                  <div className="text-xs text-muted-foreground">{s.me.email} · {ROLE_LABEL[role]}</div>
+                </div>
+                <button onClick={() => { const slug = SIGNIN_ROLES.find((r) => r.role === role)?.slug ?? "admin"; history.replaceState(null, "", `/signin/${slug}`); s.signOut(); }}
+                  className="flex w-full items-center gap-2 rounded-full px-3 py-2 text-left text-sm hover:bg-muted"><LogOut className="h-4 w-4" />Sign out</button>
                 <div className="mt-1 flex gap-1 border-t border-border/70 px-1 pt-2 lg:hidden">
                   <button onClick={() => setDark(false)} className="flex-1 rounded-full py-2 text-sm hover:bg-muted">Light</button>
                   <button onClick={() => setDark(true)} className="flex-1 rounded-full py-2 text-sm hover:bg-muted">Dark</button>
