@@ -97,7 +97,6 @@ export function SignInPage() {
         <div>
           <div className="mb-6 h-[2px] w-16 bg-[#c8a24e]" />
           <h1 className="font-display text-[2.6rem] leading-tight text-white">Property Management Platform</h1>
-          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#d9d2c7]">Properties, tenants, agreements, Ejari &amp; DEWA, collections and reminders in one place, with a dedicated view for everyone involved.</p>
         </div>
         <p className="font-display text-2xl italic text-[#c8a24e]">Your Property. Our Priority.</p>
       </aside>
