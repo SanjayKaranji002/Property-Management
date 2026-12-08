@@ -11,6 +11,34 @@ import { PayBillButton, ReportPaymentDialog, useUtilityAccount } from "./utility
 
 // ── Landlord portal: own properties only ─────────────────────────────
 
+/** The landlord's own properties, each opening its profile. */
+export function LandlordProperties({ landlordId, go }: { landlordId: number; go: (to: string) => void }) {
+  const s = useStore();
+  const props = s.properties.filter((p) => p.landlord_id === landlordId);
+  const let_ = props.filter((p) => p.status !== "vacant").length;
+  const yearly = props.reduce((t, p) => t + p.rental_value, 0);
+  return (
+    <Page title="My properties" meta={`${props.length} ${props.length === 1 ? "property" : "properties"}`}>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+        <Stat label="Properties" value={props.length} />
+        <Stat label="Let / occupied" value={`${let_} of ${props.length}`} tone={let_ === props.length ? "good" : "warn"} />
+        <Stat label="Total rental value" value={`${aed(yearly)}/yr`} />
+      </div>
+      <Table head={["Property", "Type", "Location", "Status", "Rental value", "Tenant", "Agreement ends"]} empty={!props.length}>
+        {props.map((p) => { const c = s.activeContractFor(p.id); return (
+          <tr key={p.id} className="cursor-pointer hover:bg-muted/40" onClick={() => go(`/portal/property/${p.id}`)}>
+            <Td className="font-medium">{p.name} · {p.unit_no}</Td>
+            <Td>{p.type}{p.bedrooms ? ` · ${p.bedrooms} BR` : ""}<div className="text-xs text-muted-foreground">{p.size_sqft.toLocaleString()} sqft · {p.usage}</div></Td>
+            <Td>{p.community}, {p.emirate}</Td><Td><StatusPill status={p.status} /></Td>
+            <Td className="tabular-nums">{aed(p.rental_value)}/yr</Td><Td>{c ? s.tenantName(c.tenant_id) : "—"}</Td>
+            <Td>{c ? fmtDate(c.end_date) : "—"}</Td>
+          </tr>); })}
+      </Table>
+      <p className="text-xs text-muted-foreground">Click a property to see its details, tenancy history, photos and documents.</p>
+    </Page>
+  );
+}
+
 export function LandlordContracts({ landlordId, openId }: { landlordId: number; openId?: number }) {
   const s = useStore();
   const h = useHref();

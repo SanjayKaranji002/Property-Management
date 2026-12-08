@@ -15,7 +15,7 @@ import { EjariDewaPage } from "./pages/tracking";
 import { TeamPage } from "./pages/team";
 import { SignInPage, SIGNIN_ROLES } from "./pages/signin";
 import { CredentialsPage } from "./pages/credentials";
-import { LandlordContracts, LandlordDocuments, LandlordPayments, TenantHome } from "./pages/portals";
+import { LandlordContracts, LandlordDocuments, LandlordProperties, LandlordPayments, TenantHome } from "./pages/portals";
 
 type NavItem = { href: string; label: string; icon: ComponentType<{ className?: string }>; module?: Module; adminOnly?: boolean };
 
@@ -38,6 +38,7 @@ const STAFF_NAV: NavItem[] = [
 ];
 const LANDLORD_NAV: NavItem[] = [
   { href: "/", label: "My portfolio", icon: LayoutDashboard },
+  { href: "/portal/properties", label: "My properties", icon: Building2 },
   { href: "/portal/contracts", label: "Agreements", icon: FileText },
   { href: "/portal/payments", label: "Payments", icon: Wallet },
   { href: "/portal/documents", label: "Documents", icon: FolderOpen },
@@ -114,6 +115,7 @@ function Shell() {
       const lid = s.me.landlord_id!;
       const pid = id(/^\/portal\/property\/(\d+)$/);
       if (pid && s.property(pid)?.landlord_id === lid) return <PropertyDetail id={pid} go={go} portal />;
+      if (path === "/portal/properties") return <LandlordProperties landlordId={lid} go={go} />;
       const lc = id(/^\/portal\/contracts\/(\d+)$/);
       if ((path === "/portal/contracts" || lc) && s.settings.landlord_access.contracts) return <LandlordContracts key={path} landlordId={lid} openId={lc ?? undefined} />;
       if (path === "/portal/payments" && s.settings.landlord_access.payments) return <LandlordPayments landlordId={lid} />;
@@ -145,7 +147,7 @@ function Shell() {
     }
   })();
 
-  const isActive = (href: string) => (href === "/" ? path === "/" || path === "/dashboard" : path.startsWith(href));
+  const isActive = (href: string) => (href === "/" ? path === "/" || path === "/dashboard" : path.startsWith(href) || (href === "/portal/properties" && path.startsWith("/portal/property/")));
 
   return (
     <div className="h-screen bg-background p-0 text-foreground md:p-4">
