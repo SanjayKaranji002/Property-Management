@@ -17,7 +17,7 @@ export function LandlordsPage({ go }: { go: (to: string) => void }) {
   const [editing, setEditing] = useState<Partial<Landlord> | null>(null);
   const rows = s.landlords.filter((l) => s.seesLandlord(l.id) && `${l.name} ${l.email} ${l.phone}`.toLowerCase().includes(q.toLowerCase()));
   return (
-    <Page title="Landlords" meta={`${s.landlords.length} landlords`} actions={s.can("landlords", "edit") && <Button onClick={() => setEditing({})}><Plus className="h-4 w-4" />Add landlord</Button>}>
+    <Page title="Landlords" meta={`${s.landlords.filter((l) => s.seesLandlord(l.id)).length} landlords`} actions={s.can("landlords", "edit") && <Button onClick={() => setEditing({})}><Plus className="h-4 w-4" />Add landlord</Button>}>
       <SearchBox value={q} onChange={setQ} />
       <Table head={["Landlord", "Contact", "Nationality", "Properties owned", "Portal login"]} empty={!rows.length}>
         {rows.map((l) => { const owned = s.properties.filter((p) => p.landlord_id === l.id); const login = s.users.find((u) => u.landlord_id === l.id); return (

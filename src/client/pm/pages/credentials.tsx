@@ -8,13 +8,13 @@ import { useStore } from "../store";
 import { Field, Modal, NSelect, Page, Pill, SearchBox, Table, Td } from "../ui";
 import { SIGNIN_ROLES } from "./signin";
 
-const genPassword = () => {
+export const genPassword = () => {
   const letters = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz", digits = "23456789", all = letters + digits + "@#$";
   const pick = (set: string) => set[Math.floor(Math.random() * set.length)];
   const rest = Array.from({ length: 8 }, () => pick(all)).join("");
   return pick(letters).toUpperCase() + rest + pick(digits);
 };
-const validEmail = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
+export const validEmail = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
 const signinUrl = (r: Role) => `${window.location.origin}/signin/${SIGNIN_ROLES.find((x) => x.role === r)!.slug}`;
 
 /** Admin-only list of every sign-in account, with add, reset password and enable / disable. */
@@ -63,7 +63,7 @@ export function CredentialsPage() {
   );
 }
 
-function PasswordField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+export function PasswordField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   const [show, setShow] = useState(true);
   return (
     <div className="flex gap-2">
@@ -79,7 +79,7 @@ function PasswordField({ value, onChange }: { value: string; onChange: (v: strin
 }
 
 /** Shown once after saving, so the admin can pass the login on. */
-function Summary({ user, password }: { user: User; password: string }) {
+export function Summary({ user, password }: { user: User; password: string }) {
   const [copied, setCopied] = useState(false);
   const text = `Sign in: ${signinUrl(user.role)}\nRole: ${ROLE_LABEL[user.role]}\nEmail: ${user.email}\nPassword: ${password}`;
   return (
