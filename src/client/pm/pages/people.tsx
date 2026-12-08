@@ -246,7 +246,7 @@ function KycReview({ tenant: t }: { tenant: Tenant }) {
     <Card title="KYC review" actions={<KycPill t={t} />}>
       <div className="grid gap-4 md:grid-cols-2">
         <ul className="space-y-1.5 text-sm">{list.map((i) => (
-          <li key={i.label} className="flex items-center gap-2">{i.done ? <ShieldCheck className="h-4 w-4 text-[#1f3d2b] dark:text-[#8fb89a]" /> : <ShieldAlert className={i.required ? "h-4 w-4 text-[#b4532f]" : "h-4 w-4 text-muted-foreground"} />}<span className={i.done ? "" : "text-muted-foreground"}>{i.label}</span></li>))}
+          <li key={i.label} className="flex items-center gap-2">{i.done ? <ShieldCheck className="h-4 w-4 text-[#0c1d37] dark:text-[#c8a24e]" /> : <ShieldAlert className={i.required ? "h-4 w-4 text-[#b4532f]" : "h-4 w-4 text-muted-foreground"} />}<span className={i.done ? "" : "text-muted-foreground"}>{i.label}</span></li>))}
         </ul>
         <div className="space-y-2">
           <Input placeholder="Review note (e.g. passport copy unclear)" value={note} onChange={(e) => setNote(e.target.value)} />

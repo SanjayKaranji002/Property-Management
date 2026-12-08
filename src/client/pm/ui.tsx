@@ -40,8 +40,8 @@ export function Card({ title, actions, children, className }: { title?: ReactNod
 }
 
 const TONES = {
-  green: "bg-[#1f3d2b] text-[#f4f1ea] dark:bg-[#8fb89a] dark:text-[#14231a]",
-  blue: "bg-[#e6ede6] text-[#1f3d2b] dark:bg-[#2b3a30] dark:text-[#cfe3d3]",
+  green: "bg-[#0c1d37] text-[#f9f5f2] dark:bg-[#c8a24e] dark:text-[#0c1d37]",
+  blue: "bg-[#e4e8ef] text-[#0c1d37] dark:bg-[#1c2f4f] dark:text-[#efe7dd]",
   amber: "bg-[#f3e8d3] text-[#7a5a24] dark:bg-[#3a3122] dark:text-[#e2c58f]",
   red: "bg-[#f6e1d8] text-[#9a3f22] dark:bg-[#3d2620] dark:text-[#f0a98e]",
   violet: "bg-[#ece6dc] text-[#5b4a33] dark:bg-[#2f2a22] dark:text-[#d8c7a8]",
@@ -55,18 +55,18 @@ export function Pill({ tone = "gray", children }: { tone?: Tone; children: React
 
 // Colour-coded property status, used everywhere a property appears.
 export const STATUS_TONE: Record<PropertyStatus, Tone> = { rented: "green", occupied: "amber", vacant: "red" };
-export const STATUS_HEX: Record<PropertyStatus, string> = { rented: "#1f3d2b", occupied: "#a9874f", vacant: "#c4704f" };
+export const STATUS_HEX: Record<PropertyStatus, string> = { rented: "#0c1d37", occupied: "#a9874f", vacant: "#c4704f" };
 export function StatusPill({ status }: { status: PropertyStatus }) {
   return <Pill tone={STATUS_TONE[status]}><span className="mr-1.5 h-1.5 w-1.5 rounded-full bg-current opacity-80" />{status[0].toUpperCase() + status.slice(1)}</Pill>;
 }
 
 export function Stat({ label, value, sub, tone, onClick, active }: { label: string; value: ReactNode; sub?: ReactNode; tone?: "good" | "bad" | "warn"; onClick?: () => void; active?: boolean }) {
   return (
-    <div className={cn("pm-card rounded-[1.75rem] border bg-card p-5 transition-colors", active ? "border-[#1f3d2b] ring-1 ring-[#1f3d2b] dark:border-[#8fb89a] dark:ring-[#8fb89a]" : "border-border/70",
+    <div className={cn("pm-card rounded-[1.75rem] border bg-card p-5 transition-colors", active ? "border-[#0c1d37] ring-1 ring-[#0c1d37] dark:border-[#c8a24e] dark:ring-[#c8a24e]" : "border-border/70",
       onClick && "cursor-pointer hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring")}
       {...(onClick ? { role: "button", tabIndex: 0, "aria-pressed": !!active, onClick, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } } } : {})}>
       <div className="text-[13px] text-muted-foreground">{label}</div>
-      <div className={cn("mt-2 text-[1.9rem] font-light leading-none tracking-tight tabular-nums", tone === "good" && "text-[#1f3d2b] dark:text-[#8fb89a]", tone === "bad" && "text-[#b4532f]", tone === "warn" && "text-gold")}>{value}</div>
+      <div className={cn("mt-2 text-[1.9rem] font-light leading-none tracking-tight tabular-nums", tone === "good" && "text-[#0c1d37] dark:text-[#c8a24e]", tone === "bad" && "text-[#b4532f]", tone === "warn" && "text-gold")}>{value}</div>
       {sub && <div className="mt-2 text-xs text-muted-foreground">{sub}</div>}
     </div>
   );

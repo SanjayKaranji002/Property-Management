@@ -64,13 +64,17 @@ export function PmApp() {
 function Logo() {
   return (
     <div className="flex items-center gap-2.5">
-      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden className="text-[#1f3d2b] dark:text-[#8fb89a]">
-        {Array.from({ length: 12 }, (_, i) => <ellipse key={i} cx="20" cy="9" rx="3.2" ry="8" fill="currentColor" opacity={i % 2 ? 0.55 : 0.95} transform={`rotate(${i * 30} 20 20)`} />)}
-        <circle cx="20" cy="20" r="3.5" className="fill-card" />
+      {/* Volk Properties mark: gold building outline (from the brochure logo) */}
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden fill="none" stroke="#c8a24e" strokeWidth="1.6" strokeLinejoin="miter">
+        <path d="M9 34V17l5-3v20" />
+        <path d="M16 34V8l5-3v29" />
+        <path d="M23 34V11l5 3v20" />
+        <path d="M30 34V20l3 2v12" />
+        <path d="M4 34.5h32" strokeLinecap="round" />
       </svg>
       <div className="leading-none">
-        <div className="font-display text-[1.6rem] font-semibold tracking-[0.12em] text-[#1f3d2b] dark:text-[#cfe3d3]">MERIDIAN</div>
-        <div className="mt-0.5 text-[9px] font-medium tracking-[0.42em] text-gold">PROPERTY · DUBAI</div>
+        <div className="font-display text-[1.6rem] font-semibold tracking-[0.12em] text-[#0c1d37] dark:text-[#efe7dd]">VOLK</div>
+        <div className="mt-0.5 text-[9px] font-medium tracking-[0.42em] text-gold">PROPERTIES</div>
       </div>
     </div>
   );
@@ -140,7 +144,7 @@ function Shell() {
           <button className="rounded-full p-2 hover:bg-muted lg:hidden" onClick={() => setMenuOpen(true)} aria-label="Open menu"><Menu className="h-5 w-5" /></button>
           <div className="hidden items-center gap-2 lg:flex lg:w-[196px]">
             <button onClick={() => setDark(false)} aria-label="Light theme" className={cn("flex h-10 w-10 items-center justify-center rounded-full transition", !dark ? "bg-[#f3e8d3] text-[#a9874f]" : "text-muted-foreground hover:bg-muted")}><Sun className="h-[18px] w-[18px]" /></button>
-            <button onClick={() => setDark(true)} aria-label="Dark theme" className={cn("flex h-10 w-10 items-center justify-center rounded-full transition", dark ? "bg-primary text-primary-foreground" : "bg-[#1f3d2b] text-[#f4f1ea]")}><Moon className="h-[18px] w-[18px]" /></button>
+            <button onClick={() => setDark(true)} aria-label="Dark theme" className={cn("flex h-10 w-10 items-center justify-center rounded-full transition", dark ? "bg-primary text-primary-foreground" : "bg-[#0c1d37] text-[#f9f5f2]")}><Moon className="h-[18px] w-[18px]" /></button>
           </div>
           <div className="flex flex-1 justify-center"><Logo /></div>
           <div className="relative">
@@ -159,7 +163,7 @@ function Shell() {
           </div>
           <div className="relative" ref={userRef}>
             <button className="flex items-center gap-3 rounded-full py-1 pl-1 pr-2 hover:bg-muted" onClick={() => setUserOpen((o) => !o)}>
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1f3d2b] text-sm font-medium text-[#f4f1ea] dark:bg-[#8fb89a] dark:text-[#14231a]">{initials}</span>
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0c1d37] text-sm font-medium text-[#f9f5f2] dark:bg-[#c8a24e] dark:text-[#0c1d37]">{initials}</span>
               <span className="hidden text-left leading-tight sm:block"><span className="block text-sm">{s.me.name}</span><span className="block text-xs text-muted-foreground">{s.me.email}</span></span>
               <ChevronDown className="h-4 w-4 text-muted-foreground" />
             </button>
@@ -186,7 +190,7 @@ function Shell() {
               {nav.map((n) => (
                 <button key={n.href} onClick={() => go(n.href)}
                   className={cn("flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-sm transition-colors",
-                    isActive(n.href) ? "bg-[#1f3d2b] text-[#f4f1ea] shadow-sm dark:bg-[#8fb89a] dark:text-[#14231a]" : "text-foreground/80 hover:bg-muted")}>
+                    isActive(n.href) ? "bg-[#0c1d37] text-[#f9f5f2] shadow-sm dark:bg-[#c8a24e] dark:text-[#0c1d37]" : "text-foreground/80 hover:bg-muted")}>
                   <n.icon className="h-[18px] w-[18px]" />{n.label}
                 </button>))}
             </nav>

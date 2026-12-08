@@ -61,7 +61,7 @@ export function CommunicationsPage() {
   return (
     <Page title="WhatsApp & notifications" meta="Automated reminders and communication history"
       actions={s.can("communications", "edit") && <><Button variant="outline" onClick={() => setComposing(true)}><Plus className="h-4 w-4" />New message</Button><Button disabled={!s.dueReminders.length} onClick={() => setSending(true)}><Zap className="h-4 w-4" />Send due reminders ({s.dueReminders.length})</Button></>}>
-      <div className={cn("flex flex-wrap items-center gap-3 rounded-[1.5rem] border px-5 py-4", s.settings.auto_reminders ? "border-[#1f3d2b]/30 bg-[#e6ede6] dark:bg-[#1f2b23]" : "border-border bg-card")}>
+      <div className={cn("flex flex-wrap items-center gap-3 rounded-[1.5rem] border px-5 py-4", s.settings.auto_reminders ? "border-[#0c1d37]/30 bg-[#e4e8ef] dark:bg-[#16294a]" : "border-border bg-card")}>
         <Zap className="h-5 w-5" />
         <div className="min-w-0 flex-1 text-sm">
           <div className="font-medium">Automatic reminders are {s.settings.auto_reminders ? "ON" : "OFF"}</div>
@@ -128,7 +128,7 @@ function AutoSwitch() {
   return (
     <button type="button" role="switch" aria-checked={on} disabled={!admin} title={admin ? "" : "Only an Administrator can change this"}
       onClick={() => { s.setSettings({ ...s.settings, auto_reminders: !on }); s.notify(`Automatic reminders ${on ? "off" : "on"}`, on ? "Reminders will wait for someone to send them." : `Due reminders now go out every day at ${s.settings.auto_time}.`); }}
-      className={cn("inline-flex shrink-0 items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-3.5 text-sm font-medium transition-colors disabled:opacity-60", on ? "bg-[#1f3d2b] text-[#f4f1ea] dark:bg-[#8fb89a] dark:text-[#14231a]" : "border border-border bg-card text-muted-foreground")}>
+      className={cn("inline-flex shrink-0 items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-3.5 text-sm font-medium transition-colors disabled:opacity-60", on ? "bg-[#0c1d37] text-[#f9f5f2] dark:bg-[#c8a24e] dark:text-[#0c1d37]" : "border border-border bg-card text-muted-foreground")}>
       <span aria-hidden className={cn("relative block h-5 w-9 shrink-0 rounded-full transition-colors", on ? "bg-white/25" : "bg-muted ring-1 ring-inset ring-border")}>
         <span className={cn("absolute left-0.5 top-0.5 block h-4 w-4 rounded-full shadow transition-transform", on ? "translate-x-4 bg-white" : "translate-x-0 bg-white dark:bg-[#9aa096]")} />
       </span>

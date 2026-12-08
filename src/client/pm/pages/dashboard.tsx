@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { clickable, L, useGo, useHref } from "../nav";
 
 
-const GREEN = "#1f3d2b";
+const GREEN = "#0c1d37";
 
 /** Thick rounded progress ring like the reference overview card. */
 function Ring({ pct, label, size = 150 }: { pct: number; label: string; size?: number }) {
@@ -20,7 +20,7 @@ function Ring({ pct, label, size = 150 }: { pct: number; label: string; size?: n
   return (
     <svg width={size} height={size} viewBox="0 0 150 150" role="img" aria-label={`${pct}% ${label}`}>
       <circle cx="75" cy="75" r={r} fill="none" stroke="currentColor" className="text-muted" strokeWidth="14" />
-      <circle cx="75" cy="75" r={r} fill="none" stroke="currentColor" className="text-[#1f3d2b] dark:text-[#8fb89a]" strokeWidth="14" strokeLinecap="round"
+      <circle cx="75" cy="75" r={r} fill="none" stroke="currentColor" className="text-[#0c1d37] dark:text-[#c8a24e]" strokeWidth="14" strokeLinecap="round"
         strokeDasharray={`${(pct / 100) * c} ${c}`} transform="rotate(-90 75 75)" />
       <text x="75" y="78" textAnchor="middle" className="fill-foreground text-[30px] font-light">{pct}%</text>
       <text x="75" y="100" textAnchor="middle" className="fill-muted-foreground text-[11px]">{label}</text>
@@ -35,7 +35,7 @@ function PillBars({ data, format }: { data: { label: string; value: number; high
       {data.map((d) => (
         <div key={d.label} className="flex h-full flex-1 flex-col items-center justify-end gap-2" title={`${d.label}: ${format(d.value)}`}>
           {d.highlight && <span className="text-xs font-medium tabular-nums">{format(d.value)}</span>}
-          <div className={cn("w-full max-w-7 rounded-full", d.highlight ? "bg-[#1f3d2b] dark:bg-[#8fb89a]" : "bg-muted")} style={{ height: `${Math.max(14, (d.value / max) * 100)}%` }} />
+          <div className={cn("w-full max-w-7 rounded-full", d.highlight ? "bg-[#0c1d37] dark:bg-[#c8a24e]" : "bg-muted")} style={{ height: `${Math.max(14, (d.value / max) * 100)}%` }} />
           <span className="text-[10px] uppercase text-muted-foreground">{d.label}</span>
         </div>))}
     </div>
@@ -45,7 +45,7 @@ function PillBars({ data, format }: { data: { label: string; value: number; high
 function Spark({ values }: { values: number[] }) {
   const max = Math.max(1, ...values), w = 110, h = 34;
   const pts = values.map((v, i) => `${(i / Math.max(1, values.length - 1)) * w},${h - (v / max) * h}`).join(" ");
-  return <svg width={w} height={h + 2} className="text-[#1f3d2b] dark:text-[#8fb89a]"><polyline points={pts} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /></svg>;
+  return <svg width={w} height={h + 2} className="text-[#0c1d37] dark:text-[#c8a24e]"><polyline points={pts} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /></svg>;
 }
 
 /** Occupancy & portfolio dashboard (step 11). `landlordId` locks it to one landlord (portal use). */
@@ -127,7 +127,7 @@ export function Dashboard({ landlordId, go }: { landlordId?: number; go: (to: st
         <Card title="Collection Status">
           <div className="flex items-start justify-between">
             <div {...tile(collectionsLink("all"), "-m-1 px-2 py-1")}><div className="text-5xl font-light tracking-tight tabular-nums">{collectRate}%</div></div>
-            <span {...(() => { const c = clickable(nav, overdue.length ? collectionsLink("overdue") : null); return { ...c, className: undefined }; })()} className={cn("rounded-full px-3 py-1 text-xs font-medium", overdue.length ? "cursor-pointer hover:brightness-95" : "",  overdue.length ? "bg-[#f6e1d8] text-[#9a3f22]" : "bg-[#1f3d2b] text-[#f4f1ea]")}>{overdue.length ? `${overdue.length} overdue` : "On track"}</span>
+            <span {...(() => { const c = clickable(nav, overdue.length ? collectionsLink("overdue") : null); return { ...c, className: undefined }; })()} className={cn("rounded-full px-3 py-1 text-xs font-medium", overdue.length ? "cursor-pointer hover:brightness-95" : "",  overdue.length ? "bg-[#f6e1d8] text-[#9a3f22]" : "bg-[#0c1d37] text-[#f9f5f2]")}>{overdue.length ? `${overdue.length} overdue` : "On track"}</span>
           </div>
           <div className="mt-1 text-[13px] text-muted-foreground">Rent collected to date</div>
           <p className="mt-5 text-[11px] uppercase leading-relaxed tracking-wide text-muted-foreground">{aed(overdueTotal)} overdue · {aed(upcoming.reduce((t, i) => t + s.balance(i), 0))} due in the next 30 days</p>

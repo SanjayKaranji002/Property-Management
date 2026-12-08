@@ -240,7 +240,7 @@ export function BillImportDialog({ onClose }: { onClose: () => void }) {
       <div
         onDragOver={(e) => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)}
         onDrop={(e) => { e.preventDefault(); setDragging(false); void add(e.dataTransfer.files); }}
-        className={cn("flex flex-wrap items-center gap-3 rounded-[1.25rem] border-2 border-dashed transition-colors", rows.length ? "px-4 py-3" : "flex-col p-8 text-center", dragging ? "border-[#1f3d2b] bg-muted" : "border-border")}>
+        className={cn("flex flex-wrap items-center gap-3 rounded-[1.25rem] border-2 border-dashed transition-colors", rows.length ? "px-4 py-3" : "flex-col p-8 text-center", dragging ? "border-[#0c1d37] bg-muted" : "border-border")}>
         <FileUp className="h-6 w-6 text-muted-foreground" />
         <div className={cn("text-sm", rows.length && "flex-1")}>{rows.length ? "Drop more bills here" : "Drop this month's DEWA, ADDC, SEWA or Etihad WE bills here (PDF), as many as you like"}</div>
         <input ref={ref} type="file" multiple accept="application/pdf,image/*" className="hidden" onChange={(e) => { void add(e.target.files); e.target.value = ""; }} />
@@ -302,7 +302,7 @@ export function BillImportDialog({ onClose }: { onClose: () => void }) {
                   <div className="ml-[4.5rem] mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                     {r.suggested
                       ? <><Pill tone="amber">Suggested</Pill><span>from the {r.matchedBy === "name" ? "tenant's name" : "building and unit"} on the bill — please check.</span>
-                          <button className="font-medium text-[#1f3d2b] hover:underline dark:text-[#8fb89a]" onClick={() => choose(r.key, r.contractId)}>Confirm</button></>
+                          <button className="font-medium text-[#0c1d37] hover:underline dark:text-[#c8a24e]" onClick={() => choose(r.key, r.contractId)}>Confirm</button></>
                       : <span>{r.contractId
                           ? r.matchedBy === "group" ? `✓ ${r.note}` : r.matchedBy ? `✓ ${MATCH_LABEL[r.matchedBy]}` : (p?.premise || p?.account) ? "Chosen by hand — the bill's premise/account number will be remembered, and other bills with the same number in this import are filled in too." : "Chosen by hand."
                           : r.note || (p?.premise || p?.account ? `No property or tenancy has ${p?.premise ? `premise ${p.premise}` : `account ${p?.account}`} yet. Choose one once and it will be remembered.` : "The account and premise numbers couldn't be read from this bill.")}</span>}
@@ -344,7 +344,7 @@ export function BillImportDialog({ onClose }: { onClose: () => void }) {
 
 function Fact({ ok, label }: { ok: boolean; label: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs", ok ? "bg-[#e6ede6] text-[#1f3d2b] dark:bg-[#2b3a30] dark:text-[#cfe3d3]" : "bg-[#f3e8d3] text-[#7a5a24] dark:bg-[#3a3122] dark:text-[#e2c58f]")}>
+    <span className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs", ok ? "bg-[#e4e8ef] text-[#0c1d37] dark:bg-[#1c2f4f] dark:text-[#efe7dd]" : "bg-[#f3e8d3] text-[#7a5a24] dark:bg-[#3a3122] dark:text-[#e2c58f]")}>
       {ok ? <Check className="h-3 w-3" /> : <AlertTriangle className="h-3 w-3" />}{label}
     </span>
   );
@@ -368,7 +368,7 @@ function PaymentPreview({ s, row }: { s: Store; row: Row }) {
     .sort((a, b) => a.period.localeCompare(b.period))
     .filter((u) => { if (left + 0.5 < u.amount) { left = -Infinity; return false; } left -= u.amount; return true; });
   return (
-    <p className="mt-2 text-xs text-[#1f3d2b] dark:text-[#8fb89a]">
+    <p className="mt-2 text-xs text-[#0c1d37] dark:text-[#c8a24e]">
       {covered.length
         ? `Payment of ${aed(row.paidAmount)}${row.paidOn ? ` on ${fmtDate(row.paidOn)}` : ""} will mark earlier bills paid: ${covered.map((u) => `${UTIL_LABEL[u.type]} ${month(u.period)} (${aed(u.amount)})`).join(", ")}`
         : `Payment of ${aed(row.paidAmount)} found, but it doesn't fully cover an earlier unpaid bill for this tenancy.`}

@@ -458,55 +458,56 @@ body,
   }
 }
 
-/* ── Residence theme (src/client/pm) ─────────────────────────────
-   Warm ivory surfaces, deep forest green ink, soft round cards.
+/* ── Volk Properties theme (src/client/pm) ─────────────────────
+   Brand colours from the Volk Properties brochure: navy #0C1D37,
+   gold #C8A24E, cream #EFE7DD / #F9F5F2, slate #5A6272.
    The class on <html> wins over the :root / media defaults above, so
    the sun/moon toggle controls the theme regardless of the OS setting. */
 @custom-variant dark (&:where(.pm-dark, .pm-dark *));
 
 html.pm-light {
-  --background: #f4f1ea;
-  --foreground: #1d2a22;
-  --card: #fcfbf8;
-  --card-foreground: #1d2a22;
-  --popover: #fcfbf8;
-  --popover-foreground: #1d2a22;
-  --muted: #efebe2;
-  --muted-foreground: #7a7d74;
-  --border: #e7e2d7;
-  --input: #e2ddd1;
-  --primary: #1f3d2b;
-  --primary-foreground: #f7f4ec;
-  --secondary: #fcfbf8;
-  --secondary-foreground: #1d2a22;
-  --accent: #efebe2;
-  --accent-foreground: #1d2a22;
-  --ring: #1f3d2b;
-  --brand: #1f3d2b;
-  --gold: #a9874f;
-  --shell: #fbfaf6;
+  --background: #f9f5f2;
+  --foreground: #0c1d37;
+  --card: #ffffff;
+  --card-foreground: #0c1d37;
+  --popover: #ffffff;
+  --popover-foreground: #0c1d37;
+  --muted: #efe7dd;
+  --muted-foreground: #5a6272;
+  --border: #e6ddd0;
+  --input: #ddd2c3;
+  --primary: #0c1d37;
+  --primary-foreground: #f9f5f2;
+  --secondary: #ffffff;
+  --secondary-foreground: #0c1d37;
+  --accent: #efe7dd;
+  --accent-foreground: #0c1d37;
+  --ring: #0c1d37;
+  --brand: #0c1d37;
+  --gold: #c8a24e;
+  --shell: #fdfbf9;
 }
 html.pm-dark {
-  --background: #121814;
-  --foreground: #ece8de;
-  --card: #1a221d;
-  --card-foreground: #ece8de;
-  --popover: #1a221d;
-  --popover-foreground: #ece8de;
-  --muted: #232c26;
-  --muted-foreground: #9aa096;
-  --border: #2b352f;
-  --input: #34403a;
-  --primary: #cfe3d3;
-  --primary-foreground: #14231a;
-  --secondary: #1a221d;
-  --secondary-foreground: #ece8de;
-  --accent: #232c26;
-  --accent-foreground: #ece8de;
-  --ring: #8fb89a;
-  --brand: #8fb89a;
-  --gold: #c9a96e;
-  --shell: #161d18;
+  --background: #08152a;
+  --foreground: #efe7dd;
+  --card: #0f2240;
+  --card-foreground: #efe7dd;
+  --popover: #0f2240;
+  --popover-foreground: #efe7dd;
+  --muted: #16294a;
+  --muted-foreground: #a3abba;
+  --border: #1f3557;
+  --input: #2a4166;
+  --primary: #c8a24e;
+  --primary-foreground: #0c1d37;
+  --secondary: #0f2240;
+  --secondary-foreground: #efe7dd;
+  --accent: #16294a;
+  --accent-foreground: #efe7dd;
+  --ring: #c8a24e;
+  --brand: #c8a24e;
+  --gold: #c8a24e;
+  --shell: #0c1d37;
 }
 html.pm-light, html.pm-dark { color-scheme: light dark; }
 html.pm-dark { color-scheme: dark; }

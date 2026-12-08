@@ -45,11 +45,11 @@ const PERMS: PermDef[] = [
 ];
 
 const ROLES: { role: Role; icon: ComponentType<{ className?: string }>; tint: string; note: string }[] = [
-  { role: "admin", icon: ShieldCheck, tint: "bg-[#e6ede6] text-[#1f3d2b]", note: "Holds every permission and cannot be reduced." },
+  { role: "admin", icon: ShieldCheck, tint: "bg-[#e4e8ef] text-[#0c1d37]", note: "Holds every permission and cannot be reduced." },
   { role: "manager", icon: Building2, tint: "bg-[#ece6dc] text-[#5b4a33]", note: "Day-to-day property operations." },
   { role: "broker", icon: Handshake, tint: "bg-[#f3e8d3] text-[#7a5a24]", note: "Limited to the properties assigned to each broker." },
   { role: "finance", icon: Landmark, tint: "bg-[#f6e1d8] text-[#9a3f22]", note: "Calculations, collections and settlements." },
-  { role: "landlord", icon: KeyRound, tint: "bg-[#e6ede6] text-[#1f3d2b]", note: "Portal permissions. Landlords only ever see their own properties." },
+  { role: "landlord", icon: KeyRound, tint: "bg-[#e4e8ef] text-[#0c1d37]", note: "Portal permissions. Landlords only ever see their own properties." },
   { role: "tenant", icon: UserIcon, tint: "bg-[#efebe2] text-[#5b4a33]", note: "Portal permissions. Tenants only ever see their own tenancy." },
 ];
 
@@ -161,8 +161,8 @@ export function PermissionsPanel() {
           <div className="flex gap-1 overflow-x-auto border-b border-border/70 px-3 pt-3">
             {tabs.map((t) => (
               <button key={t.id} onClick={() => setArea(t.id)}
-                className={cn("flex shrink-0 items-center gap-2 rounded-t-xl px-3.5 py-2.5 text-sm transition-colors", activeArea === t.id ? "bg-muted font-medium text-[#1f3d2b] dark:text-[#cfe3d3]" : "text-foreground/80 hover:bg-muted/50")}>
-                {t.label}<span className={cn("rounded-full px-1.5 text-[11px] tabular-nums", activeArea === t.id ? "bg-[#1f3d2b] text-[#f4f1ea] dark:bg-[#8fb89a] dark:text-[#14231a]" : "bg-muted text-muted-foreground")}>{areaCount(t.id)}</span>
+                className={cn("flex shrink-0 items-center gap-2 rounded-t-xl px-3.5 py-2.5 text-sm transition-colors", activeArea === t.id ? "bg-muted font-medium text-[#0c1d37] dark:text-[#efe7dd]" : "text-foreground/80 hover:bg-muted/50")}>
+                {t.label}<span className={cn("rounded-full px-1.5 text-[11px] tabular-nums", activeArea === t.id ? "bg-[#0c1d37] text-[#f9f5f2] dark:bg-[#c8a24e] dark:text-[#0c1d37]" : "bg-muted text-muted-foreground")}>{areaCount(t.id)}</span>
               </button>))}
           </div>
           <p className="flex items-center gap-2 px-5 py-3 text-xs text-muted-foreground">
@@ -181,7 +181,7 @@ export function PermissionsPanel() {
                 <tbody>
                   <tr className="border-t border-border/70 bg-muted/40">
                     <td className="sticky left-0 z-10 border-r border-border/70 bg-muted px-5 py-3">
-                      <span className="flex items-center gap-2.5 font-medium text-[#1f3d2b] dark:text-[#cfe3d3]">
+                      <span className="flex items-center gap-2.5 font-medium text-[#0c1d37] dark:text-[#efe7dd]">
                         <span className={cn("flex h-8 w-8 items-center justify-center rounded-full", meta.tint)}><meta.icon className="h-4 w-4" /></span>
                         {ROLE_LABEL[role]}{role === "admin" && <Lock className="h-3.5 w-3.5 text-muted-foreground" />}
                       </span>
@@ -237,10 +237,10 @@ function Switch({ on, onChange, disabled, label }: { on: boolean; onChange: (v: 
   return (
     <button type="button" role="switch" aria-checked={on} aria-label={label} disabled={disabled} onClick={() => onChange(!on)}
       className={cn("relative inline-flex h-7 w-12 items-center rounded-full transition-colors",
-        on ? "bg-[#1f3d2b]/85 dark:bg-[#8fb89a]" : "bg-muted ring-1 ring-inset ring-border",
+        on ? "bg-[#0c1d37]/85 dark:bg-[#c8a24e]" : "bg-muted ring-1 ring-inset ring-border",
         disabled ? "cursor-default opacity-80" : "cursor-pointer hover:brightness-110")}>
       <span className={cn("absolute flex h-5 w-5 items-center justify-center rounded-full bg-white shadow transition-transform", on ? "translate-x-6" : "translate-x-1")}>
-        {on && <Check className="h-3 w-3 text-[#1f3d2b]" strokeWidth={3} />}
+        {on && <Check className="h-3 w-3 text-[#0c1d37]" strokeWidth={3} />}
       </span>
     </button>
   );

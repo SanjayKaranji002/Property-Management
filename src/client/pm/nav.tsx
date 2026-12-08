@@ -44,7 +44,7 @@ export function L({ to, children, className }: { to: string | null; children: Re
   if (!to) return <span className={className}>{children}</span>;
   return (
     <button type="button" onClick={(e) => { e.stopPropagation(); go(to); }}
-      className={cn("text-left underline-offset-2 hover:text-[#1f3d2b] hover:underline dark:hover:text-[#cfe3d3]", className)}>
+      className={cn("text-left underline-offset-2 hover:text-[#0c1d37] hover:underline dark:hover:text-[#efe7dd]", className)}>
       {children}
     </button>
   );

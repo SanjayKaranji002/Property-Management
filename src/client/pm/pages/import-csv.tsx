@@ -219,7 +219,7 @@ export function CsvImportDialog({ onClose }: { onClose: () => void }) {
                 <tr key={i} className={cn(errors.length && "bg-[#fbf3ef] dark:bg-[#2a1f1b]")}>
                   <td className="px-2 py-1.5 text-muted-foreground">{i + 2}</td>
                   {cols.map((c) => <td key={c} className="max-w-40 truncate px-2 py-1.5">{r[c]}</td>)}
-                  <td className="px-2 py-1.5">{errors.length ? <span className="text-[#9a3f22]">{errors.join("; ")}</span> : <span className="text-[#1f3d2b] dark:text-[#8fb89a]">OK</span>}</td>
+                  <td className="px-2 py-1.5">{errors.length ? <span className="text-[#9a3f22]">{errors.join("; ")}</span> : <span className="text-[#0c1d37] dark:text-[#c8a24e]">OK</span>}</td>
                 </tr>))}
               </tbody>
             </table>
